@@ -15,12 +15,6 @@ import Platform from "./platform.js";
 import BreakingPlatform from "./breakingplatform.js";
 
 
-let platforms = [
-  new Platform(100, 220, 100, 50),
-  new BreakingPlatform(220, 300, 100, 50),
-  new Platform(340, 270, 100, 50),
-];
-
 function setup() {
   createCanvas(500, 500);
 }
