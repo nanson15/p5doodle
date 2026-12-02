@@ -3,7 +3,7 @@ let y = 100;
 let velocity = 0;
 let gravity = 0.5;
 let jumpPower = -12;
-let playerSize = 50;
+let playerSize= 50;
 
 let platforms = [
   new Platform(100, 220, 100, 50),
@@ -13,27 +13,22 @@ let platforms = [
 
 import Platform from "./platform.js";
 import BreakingPlatform from "./breakingplatform.js";
-
+import ninja from "./ninja.js";
 
 function setup() {
   createCanvas(500, 500);
+  player = new ninja(100, 100); 
 }
 
 function draw() {
   background(90,150,200);
-  drawPlayer (200,350);
-  drawGrass (0,400);
+  
    for (const platform of platforms) {
     platform.draw();
   }
+  player.update();
+  player.move();
+
+  
 }
 
-function drawPlayer (x,y) { // red Square 
-  fill (255,25,50);
-  rect (x,y,50,50);
-}
-
-function drawGrass (x,y) { // grass
-  fill (0,200,25);
-  rect (x,y, 500,100);
-}
