@@ -13,9 +13,9 @@ let platforms = [
   new Platform(100, 400, 100, 25),
 ];
 
-
+ 
 function preload() {
-  catImg = loadImage("cat.png");
+  catImg = loadImage("cat.png"); 
 }
 
 function setup() {
