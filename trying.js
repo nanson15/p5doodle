@@ -9,8 +9,8 @@ export default class cat {
     this.jumpPower = -15;
     this.onGround = false;
 
-    this.width = 80;
-    this.height = 80;
+    this.width = 60;
+    this.height = 50;
   }
 
   draw() {
@@ -42,7 +42,7 @@ export default class cat {
 
     push();
 
-    if (keyIsDown(RIGHT_ARROW)) {
+    if (keyIsPressed && key === RIGHT_ARROW) {
     translate(this.x + this.width, this.y);
     scale(-1, 1);
     } else {
