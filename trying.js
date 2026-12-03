@@ -36,11 +36,23 @@ export default class cat {
     // 4. Left and right movement
     if (keyIsDown(RIGHT_ARROW)) {
       this.x += 5;
+
     }
     if (keyIsDown(LEFT_ARROW)) {
       this.x -= 5;
     }
 
-    image(this.img, this.x, this.y, this.width, this.height);
-  }
+    push();
+
+    if (keyIsDown(RIGHT_ARROW)) {
+    translate(this.x + this.width, this.y);
+    scale(-1, 1);
+    } else {
+    translate(this.x, this.y);
+    }
+
+   image(this.img, 0, 0, this.width, this.height);
+
+   pop();
+ } 
 }
