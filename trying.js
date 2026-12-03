@@ -14,26 +14,24 @@ export default class cat {
   }
 
   draw() {
-    // 1. Jump ONLY when pressing UP_ARROW while standing on ground or a platform
+
     if (keyIsDown(UP_ARROW) && this.onGround) {
       this.velocity = this.jumpPower;
     }
 
-    // Reset onGround so walking off a platform lets the cat fall
+    
     this.onGround = false;
 
-    // 2. Gravity
     this.velocity += this.gravity;
     this.y += this.velocity;
 
-    // 3. Stand on the bottom of the canvas instead of bouncing forever
+ 
     if (this.y + this.height > height) {
       this.y = height - this.height;
       this.velocity = 0;
       this.onGround = true;
     }
 
-    // 4. Left and right movement
     if (keyIsDown(RIGHT_ARROW)) {
       this.x += 5;
     }

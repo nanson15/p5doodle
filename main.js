@@ -6,9 +6,9 @@ let player;
 let catImg;
 
 let platforms = [
-  new Platform(100, 220, 100, 25),
+  new Platform(10, 220, 100, 25),
   new BreakingPlatform(220, 300, 100, 25),
-  new Platform(340, 270, 100, 25),
+  new Platform(100, 400, 100, 25),
 ];
 
 function preload() {
