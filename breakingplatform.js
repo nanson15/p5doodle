@@ -1,3 +1,5 @@
+import Platform from "./platform.js";
+
 export default class BreakingPlatform extends Platform {
   constructor(x, y, width, height) {
     super(x, y, width, height);
@@ -5,9 +7,25 @@ export default class BreakingPlatform extends Platform {
   }
 
   draw() {
-    if(!this.isBroken){
-    fill("yellow");
-    rect(this.xPos, this.yPos, this.width, this.height);
+    if (!this.isBroken) {
+      strokeWeight(2);
+      fill("yellow");
+      rect(this.xPos, this.yPos, this.width, this.height);
+    }
+  }
+
+  checkCollision(player) {
+    if (
+      !this.isBroken &&
+      player.x + player.width > this.xPos &&
+      player.x < this.xPos + this.width &&
+      player.y + player.height >= this.yPos &&
+      player.y + player.height <= this.yPos + this.height &&
+      player.velocity > 0
+    ) {
+      player.y = this.yPos - player.height;
+      player.velocity = player.jumpPower;
+      this.isBroken = true; // Breaks only the yellow platform!
     }
   }
 }
