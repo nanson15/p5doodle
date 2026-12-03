@@ -5,7 +5,7 @@ function preload () {
 }
 
 function draw () {
-    image (img, this.x,this.y, 100,100);
+    image (this.img, this.x,this.y, 100,100);
 }
 
 export default class cat {
@@ -44,6 +44,6 @@ export default class cat {
             this.x -=5;
         }
 
-        image (img, this.x,this.y,this.width,this.height);
+        image (this.img, this.x,this.y,this.width,this.height);
     }
 }
