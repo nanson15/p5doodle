@@ -8,6 +8,7 @@ export default class cat {
     this.gravity = 0.6;
     this.jumpPower = -15;
     this.onGround = false;
+    this.direction = 1; // 1 for right, -1 for left
 
     this.width = 60;
     this.height = 50;
@@ -34,23 +35,26 @@ export default class cat {
 
     if (keyIsDown(RIGHT_ARROW)) {
       this.x += 5;
+      this.direction = 1;
 
     }
     if (keyIsDown(LEFT_ARROW)) {
       this.x -= 5;
+      this.direction = -1;
     }
-
+    
     push();
 
-    if (keyIsPressed && key === RIGHT_ARROW) {
-    translate(this.x + this.width, this.y);
-    scale(-1, 1);
-    } else {
+   if (this.direction === 1) {
+   translate(this.x + this.width, this.y);
+   scale(-1, 1);
+   } else {
     translate(this.x, this.y);
-    }
+   }
 
    image(this.img, 0, 0, this.width, this.height);
 
    pop();
- } 
+   
+  }
 }
