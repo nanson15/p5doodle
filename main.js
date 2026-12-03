@@ -26,7 +26,7 @@ function draw() {
   for (const platform of platforms) {
     platform.draw();
     cat.draw();
-    
+  
   }
 
   
