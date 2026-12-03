@@ -5,6 +5,7 @@ import cat from "./trying.js";
 
 let player;
 let catImg;
+let smollCatImg;
 
 let platforms = [
   new Platform(10, 220, 100, 25),
@@ -16,11 +17,13 @@ let platforms = [
  
 function preload() {
   catImg = loadImage("cat.png"); 
+  smollCatImg = loadImage ("smollCat.png");
 }
 
 function setup() {
   createCanvas(500, 500);
-  player = new cat(200, 50, catImg);
+  player = new cat(200, 50, catImg, smollCatImg);
+
 }
 
 function draw() {
@@ -37,3 +40,4 @@ function draw() {
 
   player.draw();
 }
+
