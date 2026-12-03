@@ -1,6 +1,6 @@
 import Platform from "./platform.js";
 import BreakingPlatform from "./breakingplatform.js";
-
+import cat from "./trying.js";
 
 let player;
 let catImg;
@@ -25,6 +25,7 @@ function draw() {
 
   for (const platform of platforms) {
     platform.draw();
+    cat.draw();
     
   }
 
