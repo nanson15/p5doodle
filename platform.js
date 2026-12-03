@@ -1,6 +1,5 @@
-
 export default class Platform {
-   constructor(x, y, width, height) {
+  constructor(x, y, width, height) {
     this.xPos = x;
     this.yPos = y;
     this.width = width;
@@ -13,8 +12,20 @@ export default class Platform {
     rect(this.xPos, this.yPos, this.width, this.height);
   }
 
-  move(){
+  move() {
     this.xPos -= 1;
   }
-}
 
+  checkCollision(player) {
+    if (
+      player.x + player.width > this.xPos &&
+      player.x < this.xPos + this.width &&
+      player.y + player.height >= this.yPos &&
+      player.y + player.height <= this.yPos + this.height &&
+      player.velocity > 0
+    ) {
+      player.y = this.yPos - player.height;
+      player.velocity = player.jumpPower;
+    }
+  }
+}

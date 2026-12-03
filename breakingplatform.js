@@ -7,24 +7,25 @@ export default class BreakingPlatform extends Platform {
   }
 
   draw() {
-    if(!this.isBroken){
-      stroke(2);
-    fill("yellow");
-    rect(this.xPos, this.yPos, this.width, this.height);
+    if (!this.isBroken) {
+      strokeWeight(2);
+      fill("yellow");
+      rect(this.xPos, this.yPos, this.width, this.height);
     }
   }
-  checkCollision(player){
+
+  checkCollision(player) {
     if (
-      !this.isBroken && player.x + player.width > this.xPos &&
-      player.x < this.xPos + this.width && 
+      !this.isBroken &&
+      player.x + player.width > this.xPos &&
+      player.x < this.xPos + this.width &&
       player.y + player.height >= this.yPos &&
       player.y + player.height <= this.yPos + this.height &&
-      player.velocty > 0
-      
+      player.velocity > 0
     ) {
       player.y = this.yPos - player.height;
       player.velocity = player.jumpPower;
-      this.isBroekn = true;
+      this.isBroken = true; // Breaks only the yellow platform!
     }
   }
 }
