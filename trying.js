@@ -27,10 +27,10 @@ export default class cat {
         this.velocity += this.gravity; // gravity
         this.y += this.velocity;
 
-        if (this.y > 100) {
-            this.y = 100;
-            this.velocity = 0; 
-        }
+       if (this.y + this.height > height) {
+      this.y = height - this.height;
+      this.velocity = this.jumpPower;
+    }
 
         if (keyIsDown (UP_ARROW) && this.y == 100) { // jump
             this.velocity = this.jumpPower;
