@@ -17,15 +17,16 @@ export default class Platform {
   }
 
   checkCollision(player) {
-    if (
-      player.x + player.width > this.xPos &&
-      player.x < this.xPos + this.width &&
-      player.y + player.height >= this.yPos &&
-      player.y + player.height <= this.yPos + this.height &&
-      player.velocity > 0
-    ) {
-      player.y = this.yPos - player.height;
-      player.velocity = player.jumpPower;
+  if (
+    player.x + player.width > this.xPos &&
+    player.x < this.xPos + this.width &&
+    player.y + player.height >= this.yPos &&
+    player.y + player.height <= this.yPos + this.height &&
+    player.velocity > 0
+  ) {
+    player.y = this.yPos - player.height;
+    player.velocity = 0;      
+    player.onGround = true;   
     }
   }
 }

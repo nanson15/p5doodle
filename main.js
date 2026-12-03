@@ -17,22 +17,16 @@ function preload() {
 
 function setup() {
   createCanvas(500, 500);
-  player = new cat(200, 50, catImg); 
-  
+  player = new cat(200, 50, catImg);
 }
-
 
 function draw() {
   background(90, 150, 200);
 
   for (const platform of platforms) {
     platform.draw();
-    platform.checkCollision(player); 
-    
+    platform.checkCollision(player);
   }
 
-  player.draw(); 
-  
+  player.draw();
 }
-
-

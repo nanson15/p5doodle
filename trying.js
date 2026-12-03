@@ -1,49 +1,46 @@
-let img;
-
-function preload () {
-    img = loadImage ("cat.png");
-}
-
-function draw () {
-    image (this.img, this.x,this.y, 100,100);
-}
-
 export default class cat {
-    constructor (p1x,p1y, img) {
-        this.x = p1x;
-        this.y = p1y;
-        this.img = img;
+  constructor(p1x, p1y, img) {
+    this.x = p1x;
+    this.y = p1y;
+    this.img = img;
 
-        this.velocity = 0;
-        this.gravity = 1.5;
-        this.jumpPower = -15;
-        
-        this.width = 100;
-        this.height = 100;
+    this.velocity = 0;
+    this.gravity = 0.6;
+    this.jumpPower = -15;
+    this.onGround = false;
 
-    }
-    
-    draw () {
-        this.velocity += this.gravity; // gravity
-        this.y += this.velocity;
+    this.width = 80;
+    this.height = 80;
+  }
 
-       if (this.y + this.height > height) {
-      this.y = height - this.height;
+  draw() {
+    // 1. Jump ONLY when pressing UP_ARROW while standing on ground or a platform
+    if (keyIsDown(UP_ARROW) && this.onGround) {
       this.velocity = this.jumpPower;
     }
 
-        if (keyIsDown (UP_ARROW) && this.y == 100) { // jump
-            this.velocity = this.jumpPower;
-        }
+    // Reset onGround so walking off a platform lets the cat fall
+    this.onGround = false;
 
-        if (keyIsDown (RIGHT_ARROW)) { // right movement 
-            this.x += 5;
-        }
+    // 2. Gravity
+    this.velocity += this.gravity;
+    this.y += this.velocity;
 
-        if (keyIsDown (LEFT_ARROW)) { // left movement
-            this.x -=5;
-        }
-
-        image (this.img, this.x,this.y,this.width,this.height);
+    // 3. Stand on the bottom of the canvas instead of bouncing forever
+    if (this.y + this.height > height) {
+      this.y = height - this.height;
+      this.velocity = 0;
+      this.onGround = true;
     }
+
+    // 4. Left and right movement
+    if (keyIsDown(RIGHT_ARROW)) {
+      this.x += 5;
+    }
+    if (keyIsDown(LEFT_ARROW)) {
+      this.x -= 5;
+    }
+
+    image(this.img, this.x, this.y, this.width, this.height);
+  }
 }

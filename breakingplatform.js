@@ -24,8 +24,9 @@ export default class BreakingPlatform extends Platform {
       player.velocity > 0
     ) {
       player.y = this.yPos - player.height;
-      player.velocity = player.jumpPower;
-      this.isBroken = true; // Breaks only the yellow platform!
+      player.velocity = 0;
+      player.onGround = true;
+      this.isBroken = true; // Breaks the yellow platform!
     }
   }
 }
