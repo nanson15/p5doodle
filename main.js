@@ -1,16 +1,15 @@
+///imports
 import Platform from "./platform.js";
 import BreakingPlatform from "./breakingplatform.js";
 import MovingPlatform from "./movingplatform.js";
 import cat from "./trying.js";
-import StartScreen from "./strartScreen.js";
 
 /// variables
 let player;
 let catImg;
 let smollCatImg;
 let nightSkyImg;
-let startScreen;
-let gameState = "start";
+let gameSkyImg;
 
 
 let platforms = [ /// platforms 
@@ -20,36 +19,28 @@ let platforms = [ /// platforms
   new Platform(100, 400, 100, 25),
 ];
 
- 
-function preload() {   /// preload images 
+ ///load all images 
+function preload() {  
   catImg = loadImage("cat.png"); 
   smollCatImg = loadImage ("smollCat.png");
   nightSkyImg = loadImage ("nightSky.jpeg");
   controlImg = loadImage ("controls.png");
+  gameSkyImg = loadImage ("gameSkyImg.jpeg");
 }
 
-function setup() { /// cat and player
+
+///cat and player
+function setup() { 
   createCanvas(500, 500);
   player = new cat(25, 50, catImg, smollCatImg);
-
-  startScreen = new startScreen (nightSkyImg, controlImg);
 
 } 
 
 
 
 function draw() {
-  
-  if (gameState === "start") {
-    startScreen.draw ();
-  }
-  else if (gameState === "game") {
 
-  
-
-
-
-  background (nightSkyImg);
+  background (gameSkyImg);
 
   for (const platform of platforms) {
   platform.draw();
@@ -61,13 +52,4 @@ function draw() {
 }
 
   player.draw();
-}
-}
-
-function mousePressed() {
-
-  if (gameState === "start" && startScreen.clicked()) {
-    gameState = "game";
-  }
-
 }
