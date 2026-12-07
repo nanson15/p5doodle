@@ -13,7 +13,7 @@ let nightSkyImg;
 let gameSkyImg;
 
 let gameStarted = false;
-
+ 
 let cameraY = 0;
 
 let platforms = [ /// platforms 

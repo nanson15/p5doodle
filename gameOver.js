@@ -1,39 +1,38 @@
 
-let overCatImg;
-let gameOverSkyImg;
+export default class GameOverScreen {
 
-function preload () {
-    overCatImg = loadImage ("deadCat.png");
-    gameOverSkyImg = loadImage ("gameOverSky.jpeg");
-}
+    constructor(overCatImg, gameOverSkyImg) {
+        this.overCatImg = overCatImg;
+        this.gameOverSkyImg = gameOverSkyImg;
+    }
 
-function setup () {
-    
-createCanvas(500, 500);
-}
+    draw() {
+        background(this.gameOverSkyImg);
 
-function draw () {
-    background (gameOverSkyImg);
+        textAlign (CENTER, CENTER);
 
-    fill ("white");
-    strokeWeight (5);
-    stroke ("black");
-    rect (50,210,400,70);
-    
+        fill("white");
+        strokeWeight(5);
+        stroke("black");
+        rect(50, 210, 400, 70);
 
-    fill (199,10,10);
-    textSize (70);
-    textFont ("Minecraft");
-    strokeWeight (10);
-    stroke (110,10,10);
-    text("Game Over", 60, 150);
+       // Game Over text
+     fill(199, 10, 10);
+     textSize(70);
+     textFont("Minecraft");
+     strokeWeight(10);
+     stroke(110, 10, 10);
+     textAlign(CENTER, CENTER);
+     text("Game Over", width / 2, 150);
 
-    textSize (40);
-    textFont ("Minecraft");
-    fill ("black");
-    noStroke ();
-    text ("Click to try again", 90,260);
+       // Try again text
+     textSize(40);
+     textFont("Minecraft");
+     fill("black");
+     noStroke();
+     textAlign(CENTER, CENTER);
+     text("Click to try again", width / 2, 245);
 
-    image (overCatImg,150,300,170,170);
-
+        image(this.overCatImg, 150, 300, 170, 170);
+    }
 }
