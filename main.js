@@ -14,7 +14,6 @@ let smollCatImg;
 let nightSkyImg;
 let controlImg;
 let overCatImg;
-let gameOverSkyImg;
 let gameSkyImg;
 
 let startScreen;
@@ -40,8 +39,7 @@ function preload() {
   nightSkyImg = loadImage("nightSky.jpeg");
   controlImg = loadImage("control.png");
 
-  overCatImg = loadImage("overCat.png");
-  gameOverSkyImg = loadImage("gameOverSky.png");
+  overCatImg = loadImage("deadCat.png");
 
   gameSkyImg = loadImage("gameSky.jpeg");
 
@@ -56,7 +54,7 @@ function setup() {
 
   player = new cat(25, 50, catImg, smollCatImg);
 
-  gameOverScreen = new GameOverScreen (overCatImg, gameOverSkyImg);
+  gameOverScreen = new GameOverScreen (overCatImg);
 
 }  
 

@@ -1,13 +1,12 @@
 
 export default class GameOverScreen {
 
-    constructor(overCatImg, gameOverSkyImg) {
+    constructor(overCatImg) {
         this.overCatImg = overCatImg;
-        this.gameOverSkyImg = gameOverSkyImg;
     }
 
     draw() {
-        background(this.gameOverSkyImg);
+        background(0);
 
         textAlign (CENTER, CENTER);
 
