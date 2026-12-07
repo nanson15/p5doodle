@@ -11,6 +11,20 @@ import GameOverScreen from "./gameOver.js";
 let catImg;
 let smollCatImg;
 
+let nightSkyImg;
+let controlImg;
+let overCatImg;
+let gameOverSkyImg;
+let gameSkyImg;
+
+let startScreen;
+let player;
+let gameOverScreen;
+
+let gameStarted = false;
+let gameOver = false;
+let cameraY = 0;
+
 let platforms = [ /// platforms 
   new Platform(10, 220, 100, 25),
   new BreakingPlatform(220, 300, 100, 25),
@@ -19,11 +33,20 @@ let platforms = [ /// platforms
 ];
 
  ///load all images 
-function preload() {   
-  catImg = loadImage("cat.png"); 
-  smollCatImg = loadImage ("smollCat.png");
-}
+function preload() {
+  catImg = loadImage("cat.png");
+  smollCatImg = loadImage("smollCat.png");
 
+  nightSkyImg = loadImage("nightSky.jpeg");
+  controlImg = loadImage("control.png");
+
+  overCatImg = loadImage("overCat.png");
+  gameOverSkyImg = loadImage("gameOverSky.png");
+
+  gameSkyImg = loadImage("gameSky.jpeg");
+
+  controlImg = loadImage ("controls.png");
+}
 
 ///cat and player
 function setup() { 
