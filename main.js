@@ -12,6 +12,9 @@ let smollCatImg;
 let nightSkyImg;
 let gameSkyImg;
 
+let gameStarted = false;
+
+let cameraY = 0;
 
 let platforms = [ /// platforms 
   new Platform(10, 220, 100, 25),
@@ -40,24 +43,81 @@ function setup() {
 
 } 
 
+
+function generatePlatforms() {
+
+  let highestPlatform = Math.min(
+    ...platforms.map(p => p.yPos)
+  );
+
+  if (highestPlatform > cameraY - 500) {
+
+    let x = random(0, width - 100);
+    let y = highestPlatform - 100;
+
+    let type = random(3);
+
+    if (type < 1) {
+      platforms.push(new Platform(x, y, 100, 25));
+
+    } else if (type < 2) {
+      platforms.push(new MovingPlatform(x, y, 100, 25));
+
+    } else {
+      platforms.push(new BreakingPlatform(x, y, 100, 25));
+    }
+  }
+}    
+
+
 function draw() {
+    
+    if (!gameStarted) {
+    startScreen.draw();
 
-  background (gameSkyImg);
+  } else {
 
-  for (const platform of platforms) {
-  platform.draw();
-  platform.checkCollision(player);
+    background(gameSkyImg);
 
-  if (platform.bounce) {
-    platform.bounce();
+    // Camera follows the cat upwards
+    if (player.y < cameraY + height / 2) {
+      cameraY = player.y - height / 2;
+    }
+
+    push();
+
+    // Move the screen
+    translate(0, -cameraY);
+
+    // Draw and check all platforms
+    for (const platform of platforms) {
+
+      platform.draw();
+      platform.checkCollision(player);
+
+      if (platform.bounce) {
+        platform.bounce();
+      }
+    }
+
+    // Generate new platforms
+    generatePlatforms();
+
+    // Remove platforms below the screen
+    platforms = platforms.filter(
+      p => p.yPos < cameraY + height + 100
+    );
+
+    player.draw();
+
+    pop();
   }
- }
+} 
+
+function keyPressed() { /// starting screen
+    if (keyCode === 32 && !gameStarted) {
+        gameStarted = true;
+    }
+} 
  
-
-  player.draw();
-
-  startScreen.draw ();
-  if (keyIsPressed && key === " ") {
-  }
-
- }
+ 
