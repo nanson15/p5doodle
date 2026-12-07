@@ -4,11 +4,11 @@ export default class Coin {
         this.y = y;
         this.value = value;
         this.size = 25;
-        this collected = false;
+        this.collected = false;
     }
 
     draw () {
-        if (!this.colected) {
+        if (!this.collected) {
             fill ("gold");
             ellipse (this.x, this.y, this.size, this.size);
         }
@@ -17,10 +17,9 @@ export default class Coin {
     checkCollision (player) {
         if (!this.collected &&
             dist (this.x, this.y, player.x, player.y) < 30); {
-                this collected = true;
+                this.collected = true;
                 return this.value;
             }
-        return 0;
     }
 
 }

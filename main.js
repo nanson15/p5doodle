@@ -6,21 +6,22 @@ import cat from "./trying.js";
 import startingScreen from "./start.js";
 import GameOverScreen from "./gameOver.js";
 
+
 /// variables
-let player;
 let catImg;
 let smollCatImg;
 let nightSkyImg;
 let gameSkyImg;
 let overCatImg;
 let gameOverSkyImg;
+
+let player;
 let gameOverScreen;
-
 let gameOver = false;
-
-let gameStarted = false;
- 
+let gameStarted = false; 
 let cameraY = 0;
+
+
 
 let platforms = [ /// platforms 
   new Platform(10, 220, 100, 25),
@@ -51,7 +52,7 @@ function setup() {
 
   gameOverScreen = new GameOverScreen (overCatImg, gameOverSkyImg);
 
-} 
+}  
 
 
 function generatePlatforms() {
@@ -92,10 +93,8 @@ function draw() {
 
     background(gameSkyImg);
 
-    // Camera follows the cat upwards
-    if (player.y < cameraY + height / 2) {
-      cameraY = player.y - height / 2;
-    }
+    // Camera moves upwards
+    cameraY -= 4; 
 
     push();
 
