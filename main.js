@@ -67,7 +67,7 @@ function generatePlatforms() {
       platforms.push(new BreakingPlatform(x, y, 100, 25));
     }
   }
-}    
+}     
 
 
 function draw() {
