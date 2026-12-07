@@ -7,7 +7,7 @@ export default class cat {
 
     this.velocity = 0;
     this.gravity = 0.6;
-    this.jumpPower = -10;
+    this.jumpPower = -15;
     this.onGround = false;
     this.direction = 1; // 1 for right, -1 for left
 

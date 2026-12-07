@@ -8,7 +8,7 @@ export default class Platform {
 
   draw() {
     strokeWeight(2);
-    fill("blue");
+    fill("black");
     rect(this.xPos, this.yPos, this.width, this.height);
   }
 

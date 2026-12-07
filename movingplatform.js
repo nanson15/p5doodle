@@ -8,7 +8,7 @@ export default class MovingPlatform extends Platform {
 
   draw() {
     strokeWeight(2);
-    fill("green");
+    fill("purple");
     rect(this.xPos, this.yPos, this.width, this.height);
   }
 
