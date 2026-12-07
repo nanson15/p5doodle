@@ -41,7 +41,6 @@ function setup() {
 } 
 
 function draw() {
-  
 
   background (gameSkyImg);
 
@@ -57,5 +56,8 @@ function draw() {
 
   player.draw();
 
+  startScreen.draw ();
+  if (keyIsPressed && key === " ") {
+  }
 
  }

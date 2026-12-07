@@ -9,7 +9,7 @@ export default class BreakingPlatform extends Platform {
   draw() {
     if (!this.isBroken) {
       strokeWeight(2);
-      fill("yellow");
+      fill("blue");
       rect(this.xPos, this.yPos, this.width, this.height);
     }
   }
