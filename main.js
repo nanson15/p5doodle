@@ -3,7 +3,7 @@ import Platform from "./platform.js";
 import BreakingPlatform from "./breakingplatform.js";
 import MovingPlatform from "./movingplatform.js";
 import cat from "./trying.js";
-import StartScreen from "./start.js";
+import startingScreen from "./start.js";
 
 /// variables
 let player;
@@ -25,7 +25,7 @@ function preload() {
   catImg = loadImage("cat.png"); 
   smollCatImg = loadImage ("smollCat.png");
   nightSkyImg = loadImage ("nightSky.jpeg");
-  controlsImg = loadImage ("controls.png");
+  controlImg = loadImage ("controls.png");
   gameSkyImg = loadImage ("gameSky.jpeg");
 }
 
@@ -33,14 +33,15 @@ function preload() {
 ///cat and player
 function setup() { 
   createCanvas(500, 500);
-  player = new cat(25, 50, catImg, smollCatImg);
 
+  startScreen = new startingScreen (nightSkyImg, controlImg);
+
+  player = new cat(25, 50, catImg, smollCatImg);
 
 } 
 
-
-
 function draw() {
+  
 
   background (gameSkyImg);
 
@@ -52,8 +53,9 @@ function draw() {
     platform.bounce();
   }
  }
+ 
 
   player.draw();
 
- }
 
+ }

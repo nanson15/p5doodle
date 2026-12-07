@@ -1,15 +1,18 @@
-function preload() {
-    nightSkyImg = loadImage ("nightSky.jpeg");
-    controlImg = loadImage ("controls.png");
+
+export default class startingScreen {
+
+     constructor(nightSkyImg, controlImg) {
+     this.nightSkyImg = nightSkyImg;
+     this.controlImg = controlImg;
 
 
-}
+     }
 
-function draw() {
+     draw() {
 
         background(0);
 
-        image(nightSkyImg, 0, 0, 500, 900);
+        image(this.nightSkyImg, 0, 0, 500, 900);
 
         strokeWeight(5);
         stroke(0);
@@ -30,7 +33,7 @@ function draw() {
         stroke(240, 100, 10);
         text("Midnight Cat", 250, 150);
 
-        image(controlImg, 350, 400, 100, 100);
+        image(this.controlImg, 350, 400, 100, 100);
 
         fill (0,0,0);
         noStroke ();
@@ -50,9 +53,9 @@ function draw() {
     
 
 
+ }
+
 }
-
-
 
     
 
