@@ -7,7 +7,7 @@ export default class cat {
 
     this.velocity = 0;
     this.gravity = 0.6;
-    this.jumpPower = -15;
+    this.jumpPower = -17;
     this.onGround = false;
     this.direction = 1; // 1 for right, -1 for left
     this.score = 0;
@@ -19,9 +19,10 @@ export default class cat {
 
   draw() {
 
-    if (keyIsDown(UP_ARROW) && this.onGround) {
-      this.velocity = this.jumpPower;
-    }
+    if (this.onGround) {
+    this.velocity = this.jumpPower;
+    this.onGround = false;
+   }
 
     if (keyIsDown(DOWN_ARROW)) {
       this.width = 60;

@@ -6,7 +6,6 @@ export default class GameOverScreen {
     }
 
     draw() {
-        background(0);
 
         textAlign (CENTER, CENTER);
 
@@ -33,6 +32,6 @@ export default class GameOverScreen {
      text("Click to try again", width / 2, 245);
 
 
-        image(this.overCatImg, 150, 300, 170, 170);
+        image(this.overCatImg, 150, 300, 170, 170); 
     }
 }
