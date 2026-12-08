@@ -4,6 +4,7 @@ export default class Platform {
     this.yPos = y;
     this.width = width;
     this.height = height;
+    this.scored = false;
   }
 
   draw() {
@@ -27,6 +28,11 @@ export default class Platform {
     player.y = this.yPos - player.height;
     player.velocity = 0;      
     player.onGround = true;   
+
+    if (!this.scored){
+      player.score += 1;
+      this.scored = true;
+    }
     }
   }
 }

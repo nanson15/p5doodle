@@ -124,6 +124,13 @@ function draw() {
 
     pop();
 
+    fill(255);
+    noStroke();
+    textFont("Minecraft");
+    textSize(25);
+    textAlign(LEFT, TOP);
+    text("Score: " + player.score, 15, 15);
+
     // Check if cat falls below the screen
     if (player.y > cameraY + height) {
       gameOver = true;
@@ -148,6 +155,7 @@ function mousePressed() {
     // Restart the game
     gameOver = false;
     gameStarted = true;
+    score = 0;
 
     cameraY = 0;
 

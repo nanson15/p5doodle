@@ -32,6 +32,7 @@ export default class GameOverScreen {
      textAlign(CENTER, CENTER);
      text("Click to try again", width / 2, 245);
 
+
         image(this.overCatImg, 150, 300, 170, 170);
     }
 }

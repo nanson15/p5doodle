@@ -10,6 +10,8 @@ export default class cat {
     this.jumpPower = -15;
     this.onGround = false;
     this.direction = 1; // 1 for right, -1 for left
+    this.score = 0;
+
 
     this.width = 60;
     this.height = 50;
