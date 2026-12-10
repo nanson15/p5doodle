@@ -23,6 +23,9 @@ let gameOverScreen;
 let gameStarted = false;
 let gameOver = false;
 let cameraY = 0;
+let cameraSpeed = 4;
+let cameraAcceleration = 0.005;
+let maxCameraSpeed = 10;
 
 let platforms = [ /// platforms 
   new Platform(10, 220, 100, 25),
@@ -98,7 +101,11 @@ function draw() {
     background(gameSkyImg);
 
     // Camera moves upwards
-    cameraY -= 4; 
+    cameraY -= cameraSpeed;
+
+   if (cameraSpeed < maxCameraSpeed) {
+    cameraSpeed += cameraAcceleration;
+    } 
 
     push();
 
@@ -158,6 +165,7 @@ function mousePressed() {
     score = 0;
 
     cameraY = 0;
+    cameraSpeed = 4;
 
     // Create a new cat
     player = new cat(25, 50, catImg, smollCatImg);  

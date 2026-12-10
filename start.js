@@ -45,6 +45,13 @@ export default class startingScreen {
         fill(255);
         noStroke();
         text("Controls", 80, 460);
+
+        textSize (20);
+        textFont ("Minecraft");
+        textAlign (CENTER);
+        fill ("white");
+        noStroke();
+        text ("Gather points by jumping on the platforms!", 250, 300);
         
 
         textSize(15);

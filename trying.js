@@ -6,8 +6,8 @@ export default class cat {
     this.downImg = downImg;
 
     this.velocity = 0;
-    this.gravity = 0.6;
-    this.jumpPower = -17;
+    this.gravity = 0.5;
+    this.jumpPower = -18;
     this.onGround = false;
     this.direction = 1; // 1 for right, -1 for left
     this.score = 0;
